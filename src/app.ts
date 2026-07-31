@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import auditsRoutes from './routes/audits.routes.js';
+import usersRoutes from './routes/users.routes.js';
+import authRoutes from './routes/auth.routes.js';
 
 const app = express();
 
@@ -24,6 +26,8 @@ app.get('/api/health', (_, res) => {
 // =========================
 // API Routes
 // =========================
+app.use('/api/auth', authRoutes);
 app.use('/api/audits', auditsRoutes);
+app.use('/api/users', usersRoutes);
 
 export default app;

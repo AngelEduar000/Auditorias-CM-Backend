@@ -31,7 +31,7 @@ export class AuditsController {
 
         try {
 
-            const { id } = req.params;
+            const id = String(req.params.id);
 
             const audit = await service.getById(id);
 
@@ -105,7 +105,7 @@ export class AuditsController {
 
         try {
 
-            const { id } = req.params;
+            const id = String(req.params.id);
             const payload = req.body as UpdateAuditDto;
 
             const audit = await service.update(id, payload);
@@ -143,7 +143,7 @@ export class AuditsController {
 
         try {
 
-            const { id } = req.params;
+            const id = String(req.params.id);
 
             await service.delete(id);
 
